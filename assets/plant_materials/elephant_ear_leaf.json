@@ -1,0 +1,51 @@
+{
+	"name": "elephant ear leaf",
+	"base": [
+		0.05,
+		0.125,
+		0.03
+	],
+	"tip": [
+		0.065,
+		0.155,
+		0.035
+	],
+	"variation": [
+		0.1,
+		0.1,
+		0.05
+	],
+	"variation_share": 0,
+	"translucency": 0.85,
+	"transmit": [
+		0.95,
+		1.25,
+		0.28
+	],
+	"roughness": 0.86,
+	"edge_dark": 0.1,
+	"veins": -0.9,
+	"vein_count": 2,
+	"side_veins": 9,
+	"ribs": 0.16,
+	"glow": 0,
+	"bark": 0,
+	"dry": 0.2,
+	"dry_yellow": [
+		0.34,
+		0.22,
+		0.025
+	],
+	"dry_brown": [
+		0.25,
+		0.14,
+		0.065
+	],
+	"dry_older": 0.4,
+	"dry_ahead": 0.4,
+	"dry_edges": 0.6,
+	"dry_end": 0,
+	"dry_ragged": 0.6,
+	"rings": 0,
+	"ring_count": 12
+}

@@ -1,0 +1,31 @@
+{
+	"name": "lorito canopy",
+	"base": [
+		0.6,
+		0.75,
+		0.6
+	],
+	"tip": [
+		1,
+		1,
+		0.9
+	],
+	"variation": [
+		0.1,
+		0.1,
+		0.05
+	],
+	"variation_share": 0,
+	"translucency": 1,
+	"transmit": [
+		1.1,
+		1.25,
+		0.25
+	],
+	"roughness": 0.5,
+	"edge_dark": 0,
+	"veins": 0,
+	"vein_count": 1,
+	"glow": 0,
+	"bark": 0
+}

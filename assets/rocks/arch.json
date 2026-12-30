@@ -1,0 +1,134 @@
+{
+	"name": "arch",
+	"grid": "hero",
+	"extent": 5.6,
+	"main_material": "granite_smooth.json",
+	"top_material": "grass_moss.json",
+	"top_amount": 0.35,
+	"top_sharpness": 6,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "box",
+			"name": "Ridge",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				-1.6,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 4.4,
+				"size_y": 2.4,
+				"size_z": 1.4,
+				"round": 1.0
+			}
+		},
+		{
+			"type": "ellipsoid",
+			"name": "Opening",
+			"enabled": true,
+			"op": "smooth subtract",
+			"blend": 0.4,
+			"position": [
+				0,
+				-3.2,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 2.2,
+				"radius_y": 2.2,
+				"radius_z": 3.2
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Faces",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 14,
+			"params": {
+				"count": 8,
+				"distance": 3.8,
+				"variation": 0.6,
+				"smooth": 0.12,
+				"upward": 0.8
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Bedding",
+			"enabled": false,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 15,
+			"params": {
+				"spacing": 0.4,
+				"depth": 0.06,
+				"sharpness": 0.7,
+				"wobble": 0.4
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Weathering",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 16,
+			"params": {
+				"amount": 0.12,
+				"scale": 1.2,
+				"octaves": 5,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	]
+}

@@ -1,0 +1,141 @@
+{
+	"name": "overhang",
+	"grid": "medium",
+	"extent": 1.04,
+	"main_material": "granite_smooth.json",
+	"top_material": "grass_moss.json",
+	"top_amount": 0.4,
+	"top_sharpness": 6,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "box",
+			"name": "Lip",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0.12,
+				0.2
+			],
+			"rotation": [
+				-10,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 0.8,
+				"size_y": 0.32,
+				"size_z": 0.64,
+				"round": 0.08
+			}
+		},
+		{
+			"type": "ellipsoid",
+			"name": "Undercut",
+			"enabled": true,
+			"op": "smooth subtract",
+			"blend": 0.12,
+			"position": [
+				0,
+				-0.3,
+				0.44
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 0.92,
+				"radius_y": 0.36,
+				"radius_z": 0.6
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Broken edges",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 31,
+			"params": {
+				"count": 5,
+				"distance": 0.64,
+				"variation": 0.16,
+				"smooth": 0.02,
+				"upward": 0.7
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Bedding",
+			"enabled": false,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 32,
+			"params": {
+				"spacing": 0.088,
+				"depth": 0.02,
+				"sharpness": 0.7,
+				"wobble": 0.3
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Weathering",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 33,
+			"params": {
+				"amount": 0.032,
+				"scale": 0.36,
+				"octaves": 4,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	],
+	"lod_fractions": [
+		0.5,
+		0.25,
+		0.12,
+		0.06,
+		0.03
+	]
+}

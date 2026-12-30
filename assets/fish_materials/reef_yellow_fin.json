@@ -1,0 +1,18 @@
+{
+	"name": "reef yellow fin",
+	"back": [
+		0.95,
+		0.75,
+		0.08
+	],
+	"belly": [
+		0.95,
+		0.8,
+		0.15
+	],
+	"silver": 0.0,
+	"roughness": 0.5,
+	"translucency": 0.7,
+	"scales": 0.0,
+	"patterns": []
+}

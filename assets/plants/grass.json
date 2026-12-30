@@ -1,0 +1,49 @@
+{
+	"name": "grass",
+	"seed": 3,
+	"form": "bush",
+	"sway": {
+		"amount": 1,
+		"flutter": 0.6,
+		"flutter_speed": 1,
+		"blade_sway": 1.2,
+		"blade_lag": 0.15,
+		"limb_sway": 1,
+		"branch_sway": 1,
+		"limb_bend": 0
+	},
+	"shading": {
+		"soft_normals": 0,
+		"base_shade": 0.5,
+		"blob_normals": 0.9,
+		"blob_size": 2.0,
+		"crown_shade": 0.25,
+		"leaf_normals": 0.35,
+		"sheen": 0.12,
+		"up_normals": 0.85
+	},
+	"levels": [
+		{
+			"name": "blades",
+			"type": "card",
+			"count": 6,
+			"base_spread": 0.012,
+			"length": 0.4,
+			"length_random": 0.2,
+			"angle": 17,
+			"angle_random": 16,
+			"gravity": 0,
+			"wobble": 0,
+			"crooked": 0,
+			"segments": 3,
+			"segments_across": 1,
+			"bend_width": 0,
+			"bend_length": 45,
+			"face_sun": 0,
+			"roll_random": 18,
+			"spray": "grass_blades.json",
+			"material": "grass_canopy.json",
+			"flutter": 0.6
+		}
+	]
+}

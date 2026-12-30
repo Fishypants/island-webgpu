@@ -1,0 +1,33 @@
+{
+	"name": "palm sleeve",
+	"base": [
+		0.2,
+		0.26,
+		0.07
+	],
+	"tip": [
+		0.27,
+		0.33,
+		0.11
+	],
+	"variation": [
+		0.2,
+		0.2,
+		0.2
+	],
+	"variation_share": 0,
+	"translucency": 0,
+	"transmit": [
+		1,
+		1,
+		1
+	],
+	"roughness": 0.42,
+	"edge_dark": 0,
+	"veins": 0,
+	"vein_count": 1,
+	"glow": 0,
+	"bark": 0.08,
+	"rings": 0,
+	"ring_count": 12
+}

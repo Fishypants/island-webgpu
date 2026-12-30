@@ -1,0 +1,118 @@
+{
+	"name": "reef slab",
+	"grid": "medium",
+	"extent": 1.6,
+	"main_material": "reef_rock.json",
+	"top_material": "coral.json",
+	"top_amount": 0.45,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "box",
+			"name": "Block",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				-0.3,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 1.2,
+				"size_y": 0.4,
+				"size_z": 0.9,
+				"round": 0.18
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Facets",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 8,
+			"params": {
+				"count": 8,
+				"distance": 0.85,
+				"variation": 0.25,
+				"smooth": 0.04,
+				"upward": 0.85
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Layers",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 9,
+			"params": {
+				"spacing": 0.18,
+				"depth": 0.03,
+				"sharpness": 0.6,
+				"wobble": 0.4
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Lumps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 10,
+			"params": {
+				"amount": 0.38,
+				"scale": 0.5,
+				"octaves": 4,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	],
+	"lod_fractions": [
+		0.5,
+		0.25,
+		0.12,
+		0.06,
+		0.03
+	]
+}

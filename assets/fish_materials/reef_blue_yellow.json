@@ -1,0 +1,38 @@
+{
+	"name": "reef blue yellow",
+	"back": [
+		0.05,
+		0.12,
+		0.45
+	],
+	"belly": [
+		0.95,
+		0.75,
+		0.08
+	],
+	"silver": 0.15,
+	"roughness": 0.45,
+	"translucency": 0.2,
+	"scales": 0.25,
+	"patterns": [
+		{
+			"type": "bars",
+			"colour": [
+				0.02,
+				0.04,
+				0.15
+			],
+			"amount": 0.6,
+			"scale": 6,
+			"rotation": 0,
+			"along": [
+				0.15,
+				0.8
+			],
+			"height": [
+				-1,
+				1
+			]
+		}
+	]
+}

@@ -1,0 +1,49 @@
+{
+	"name": "seagrass",
+	"seed": 1,
+	"sway": {
+		"amount": 1.4,
+		"flutter": 1,
+		"flutter_speed": 1,
+		"blade_sway": 0.6,
+		"blade_lag": 0.8
+	},
+	"shading": {
+		"soft_normals": 0,
+		"base_shade": 1
+	},
+	"levels": [
+		{
+			"name": "blades",
+			"type": "blade",
+			"count": 50,
+			"base_spread": 0.12,
+			"from": 0.1,
+			"to": 1,
+			"length": 0.6,
+			"length_random": 0.35,
+			"length_falloff": 0,
+			"radius": 0.02,
+			"taper": 0.4,
+			"flatness": 0,
+			"open_top": false,
+			"width": 0.009,
+			"width_peak": 0.2,
+			"angle": 14,
+			"angle_random": 10,
+			"arrangement": "spiral",
+			"gravity": 0.15,
+			"wobble": 25,
+			"twist": 0.4,
+			"strands": 1,
+			"strand_twist": 1,
+			"ruffle": 0,
+			"ruffle_size": 8,
+			"segments": 8,
+			"sides": 6,
+			"material": "seagrass.json",
+			"flutter": 1,
+			"sink": 0
+		}
+	]
+}

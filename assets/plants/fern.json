@@ -1,0 +1,49 @@
+{
+	"name": "fern",
+	"seed": 6,
+	"form": "bush",
+	"sway": {
+		"amount": 1,
+		"flutter": 1,
+		"flutter_speed": 1,
+		"blade_sway": 0.8,
+		"blade_lag": 0.2,
+		"limb_sway": 1,
+		"branch_sway": 1,
+		"limb_bend": 0
+	},
+	"shading": {
+		"soft_normals": 0,
+		"base_shade": 0.5,
+		"blob_normals": 0.55,
+		"blob_size": 1,
+		"crown_shade": 0.4,
+		"leaf_normals": 0.7,
+		"sheen": 0.3
+	},
+	"levels": [
+		{
+			"name": "fronds",
+			"type": "card",
+			"count": 18,
+			"base_spread": 0.05,
+			"length": 0.9,
+			"length_random": 0.3,
+			"angle": 32,
+			"angle_random": 26,
+			"gravity": 0.05,
+			"wobble": 0,
+			"crooked": 10,
+			"crooked_size": 0.4,
+			"segments": 6,
+			"segments_across": 2,
+			"bend_width": 35,
+			"bend_length": 75,
+			"face_sun": 0,
+			"roll_random": 22,
+			"spray": "fern_frond.json",
+			"material": "fern_canopy.json",
+			"flutter": 0.5
+		}
+	]
+}

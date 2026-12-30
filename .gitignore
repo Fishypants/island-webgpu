@@ -1,0 +1,6 @@
+# recordings: too big for GitHub (100 MB per file at most)
+concepts/
+video/
+
+Thumbs.db
+desktop.ini

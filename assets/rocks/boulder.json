@@ -1,0 +1,135 @@
+{
+	"name": "boulder",
+	"grid": "medium",
+	"extent": 0.64,
+	"main_material": "granite_smooth.json",
+	"top_material": "grass_moss.json",
+	"top_amount": 0.35,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "ellipsoid",
+			"name": "Body",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				-0.12,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 0.44,
+				"radius_y": 0.32,
+				"radius_z": 0.38
+			}
+		},
+		{
+			"type": "ellipsoid",
+			"name": "Side lump",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.16,
+			"position": [
+				0.24,
+				-0.16,
+				0.12
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 0.24,
+				"radius_y": 0.2,
+				"radius_z": 0.24
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Facets",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 3,
+			"params": {
+				"count": 7,
+				"distance": 0.34,
+				"variation": 0.1,
+				"smooth": 0.024,
+				"upward": 0.4
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Lumps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 1,
+			"params": {
+				"amount": 0.032,
+				"scale": 0.36,
+				"octaves": 4,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Grain",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 2,
+			"params": {
+				"amount": 0.006,
+				"scale": 0.048,
+				"octaves": 3,
+				"type": 1,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	]
+}

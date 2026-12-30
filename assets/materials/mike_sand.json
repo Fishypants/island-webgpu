@@ -1,0 +1,216 @@
+{
+	"name": "sand",
+	"tile_size": 0.8,
+	"stacks": {
+		"height": {
+			"layers": [
+				{
+					"type": "fractal",
+					"name": "Dunes",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {
+						"scale": 2,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 5,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 0.8
+					},
+					"seed": 0
+				},
+				{
+					"type": "gabor",
+					"name": "Wind ripples",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.35,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {
+						"scale": 10,
+						"frequency": 2.36,
+						"angle": 15,
+						"anisotropy": 1
+					}
+				},
+				{
+					"type": "blue_noise",
+					"name": "Grain",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.01,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {}
+				}
+			]
+		},
+		"albedo": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "height",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {}
+				},
+				{
+					"type": "gradient_map",
+					"name": "Sand colour",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#b39a77",
+					"colour_b": "#e4d4b4",
+					"params": {}
+				},
+				{
+					"type": "scatter",
+					"name": "Dark grains",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#ffffff",
+					"colour_b": "#9c8d78",
+					"params": {
+						"scale": 33,
+						"shape": 3,
+						"density": 0.44,
+						"size_min": 0.2,
+						"size_max": 0.45,
+						"rotation": 1,
+						"value_min": 0,
+						"value_max": 1,
+						"elongation": 1,
+						"jitter": 1
+					}
+				}
+			]
+		},
+		"roughness": {
+			"layers": [
+				{
+					"type": "solid",
+					"name": "Base",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#e0e0e0",
+					"colour_b": "#ffffff",
+					"params": {}
+				},
+				{
+					"type": "blue_noise",
+					"name": "Grain",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.2,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {}
+				}
+			]
+		},
+		"metallic": {
+			"layers": []
+		},
+		"normal": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "height",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {}
+				},
+				{
+					"type": "normal_from_height",
+					"name": "Normal from height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {
+						"strength": 3
+					}
+				}
+			]
+		},
+		"ao": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "height",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {}
+				},
+				{
+					"type": "ao_from_height",
+					"name": "AO from height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"params": {
+						"radius": 6.1,
+						"strength": 9.57
+					}
+				}
+			]
+		}
+	}
+}

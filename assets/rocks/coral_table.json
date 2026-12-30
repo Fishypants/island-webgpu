@@ -1,0 +1,114 @@
+{
+	"name": "coral table",
+	"grid": "small",
+	"extent": 1,
+	"main_material": "coral.json",
+	"top_material": null,
+	"top_amount": 0,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "cylinder",
+			"name": "Stalk",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				-0.45,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius": 0.1,
+				"height": 0.2,
+				"round": 0.04
+			}
+		},
+		{
+			"type": "cylinder",
+			"name": "Plate",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.12,
+			"position": [
+				0,
+				-0.22,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius": 0.85,
+				"height": 0.035,
+				"round": 0.03
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Wavy edge",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 5,
+			"params": {
+				"amount": 0.05,
+				"scale": 0.4,
+				"octaves": 2,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		},
+		{
+			"type": "pitting",
+			"name": "Polyps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 6,
+			"params": {
+				"scale": 0.03,
+				"depth": 0.008,
+				"coverage": 0.6
+			}
+		}
+	],
+	"lod_fractions": [
+		0.5,
+		0.25,
+		0.12,
+		0.06,
+		0.03
+	]
+}

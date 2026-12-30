@@ -1,0 +1,84 @@
+{
+	"name": "coral dome",
+	"grid": "medium",
+	"extent": 0.6,
+	"main_material": "coral_brain.json",
+	"top_material": null,
+	"top_amount": 0,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "ellipsoid",
+			"name": "Dome",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				-0.08,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 0.45,
+				"radius_y": 0.32,
+				"radius_z": 0.42
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Lumps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 1,
+			"params": {
+				"amount": 0.04,
+				"scale": 0.22,
+				"octaves": 3,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		},
+		{
+			"type": "pitting",
+			"name": "Polyps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.05,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 2,
+			"params": {
+				"scale": 0.035,
+				"depth": 0.012,
+				"coverage": 0.75
+			}
+		}
+	]
+}

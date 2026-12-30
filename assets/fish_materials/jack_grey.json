@@ -1,0 +1,38 @@
+{
+	"name": "jack grey",
+	"back": [
+		0.12,
+		0.15,
+		0.17
+	],
+	"belly": [
+		0.75,
+		0.77,
+		0.78
+	],
+	"silver": 0.7,
+	"roughness": 0.3,
+	"translucency": 0.1,
+	"scales": 0.4,
+	"patterns": [
+		{
+			"type": "mottle",
+			"colour": [
+				0.08,
+				0.1,
+				0.12
+			],
+			"amount": 0.4,
+			"scale": 10,
+			"rotation": 0,
+			"along": [
+				0,
+				1
+			],
+			"height": [
+				0.2,
+				1
+			]
+		}
+	]
+}

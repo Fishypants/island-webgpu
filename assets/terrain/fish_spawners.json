@@ -1,0 +1,100 @@
+{
+	"spawners": [
+		{
+			"name": "Open water baitfish",
+			"enabled": true,
+			"seed": 1,
+			"pool": [
+				{
+					"species": "silver_baitfish.json",
+					"weight": 1
+				}
+			],
+			"density_scale": 140,
+			"density_threshold": 0.4,
+			"amount": 1,
+			"depth": [
+				2,
+				40
+			],
+			"shore": [
+				5,
+				300
+			],
+			"above_seabed": [
+				0.5,
+				30
+			],
+			"slope": 90,
+			"cap": 0.25,
+			"school_size": [
+				0,
+				0
+			]
+		},
+		{
+			"name": "Reef fish",
+			"enabled": true,
+			"seed": 2,
+			"pool": [
+				{
+					"species": "reef_fish.json",
+					"weight": 1
+				}
+			],
+			"density_scale": 90,
+			"density_threshold": 0.5,
+			"amount": 0.8,
+			"depth": [
+				1,
+				10
+			],
+			"shore": [
+				0,
+				80
+			],
+			"above_seabed": [
+				0.3,
+				4
+			],
+			"slope": 90,
+			"cap": 0.25,
+			"school_size": [
+				0,
+				0
+			]
+		},
+		{
+			"name": "Deep cruisers",
+			"enabled": true,
+			"seed": 3,
+			"pool": [
+				{
+					"species": "jack.json",
+					"weight": 1
+				}
+			],
+			"density_scale": 90,
+			"density_threshold": 0.55,
+			"amount": 1,
+			"depth": [
+				1,
+				60
+			],
+			"shore": [
+				0,
+				100
+			],
+			"above_seabed": [
+				0.3,
+				30
+			],
+			"slope": 90,
+			"cap": 0.1,
+			"school_size": [
+				0,
+				0
+			]
+		}
+	]
+}

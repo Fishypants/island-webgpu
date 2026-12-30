@@ -1,0 +1,51 @@
+{
+	"name": "grass leaf",
+	"base": [
+		0.05,
+		0.062,
+		0.018
+	],
+	"tip": [
+		0.09,
+		0.21,
+		0.034
+	],
+	"variation": [
+		0.1,
+		0.1,
+		0.05
+	],
+	"variation_share": 0,
+	"translucency": 0.9,
+	"transmit": [
+		1.1,
+		1.25,
+		0.25
+	],
+	"roughness": 0.65,
+	"edge_dark": 0.1,
+	"veins": 0.25,
+	"vein_count": 2,
+	"side_veins": 0,
+	"ribs": 0,
+	"glow": 0,
+	"bark": 0,
+	"dry": 0.31,
+	"dry_yellow": [
+		0.34,
+		0.22,
+		0.025
+	],
+	"dry_brown": [
+		0.25,
+		0.14,
+		0.065
+	],
+	"dry_older": 0.8,
+	"dry_ahead": 0.5,
+	"dry_edges": 0.3,
+	"dry_end": 0,
+	"dry_ragged": 0.5,
+	"rings": 0,
+	"ring_count": 12
+}

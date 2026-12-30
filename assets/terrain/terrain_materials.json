@@ -1,0 +1,229 @@
+{
+	"breakup_size": 2.5,
+	"breakup_blend": 0.15,
+	"sand_material": "sand.json",
+	"sand_blend": 0.75,
+	"macro_variation": 0.3,
+	"distance_blend": 0.5,
+	"triplanar_slope": 40,
+	"height_blend_depth": 0.1,
+	"materials": [
+		{
+			"name": "Soil",
+			"material": "soil.json",
+			"enabled": true,
+			"strength": 1,
+			"height": {
+				"min": 2.5,
+				"max": 100,
+				"fade": 1
+			},
+			"slope": {
+				"min": 0,
+				"max": 40,
+				"fade": 6
+			},
+			"shore": {
+				"min": 2,
+				"max": 800,
+				"fade": 6
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": -0.3,
+			"noise": 0.5,
+			"noise_scale": 10,
+			"reef": 0
+		},
+		{
+			"name": "Grass and moss",
+			"material": "grass_moss.json",
+			"enabled": true,
+			"strength": 1.2,
+			"height": {
+				"min": 1.6,
+				"max": 100,
+				"fade": 0.8
+			},
+			"slope": {
+				"min": 0,
+				"max": 24,
+				"fade": 12
+			},
+			"shore": {
+				"min": 2,
+				"max": 800,
+				"fade": 6
+			},
+			"wetness": 0.8,
+			"flow": 0,
+			"curvature": 0,
+			"noise": 0.8,
+			"noise_scale": 12,
+			"reef": 0
+		},
+		{
+			"name": "Beach sand",
+			"material": "sand.json",
+			"enabled": true,
+			"strength": 1.5,
+			"height": {
+				"min": -40,
+				"max": 1.6,
+				"fade": 0.6
+			},
+			"slope": {
+				"min": 0,
+				"max": 24,
+				"fade": 8
+			},
+			"shore": {
+				"min": -800,
+				"max": 18,
+				"fade": 6
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": 0,
+			"noise": 0.4,
+			"noise_scale": 8,
+			"reef": -0.6,
+			"displacement": 0.01,
+			"displacement_scale": 6,
+			"texture_scale": 5
+		},
+		{
+			"name": "Wet sand",
+			"material": "wet_sand.json",
+			"enabled": false,
+			"strength": 2,
+			"height": {
+				"min": -0.24,
+				"max": 0.24,
+				"fade": 0.2
+			},
+			"slope": {
+				"min": 0,
+				"max": 25,
+				"fade": 5
+			},
+			"shore": {
+				"min": -800,
+				"max": 800,
+				"fade": 0.4
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": 0,
+			"noise": 0.3,
+			"noise_scale": 4,
+			"reef": 0,
+			"displacement": 0.04,
+			"displacement_scale": 1.5
+		},
+		{
+			"name": "cliff_rock_2",
+			"material": "cliff_rock_2.json",
+			"enabled": true,
+			"strength": 2.5,
+			"texture_scale": 1.5,
+			"height": {
+				"min": -2,
+				"max": 100,
+				"fade": 0.4
+			},
+			"slope": {
+				"min": 32,
+				"max": 90,
+				"fade": 8
+			},
+			"shore": {
+				"min": -800,
+				"max": 800,
+				"fade": 0.4
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": 0.3,
+			"noise": 0.3,
+			"noise_scale": 6,
+			"reef": 0,
+			"displacement": 0.5,
+			"displacement_scale": 1
+		},
+		{
+			"name": "Reef rock",
+			"material": "reef_rock.json",
+			"enabled": true,
+			"strength": 2,
+			"height": {
+				"min": -40,
+				"max": -1,
+				"fade": 0.6
+			},
+			"slope": {
+				"min": 6,
+				"max": 90,
+				"fade": 4
+			},
+			"shore": {
+				"min": -800,
+				"max": 800,
+				"fade": 0.4
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": 0,
+			"noise": 0.9,
+			"noise_scale": 7.2,
+			"reef": 0,
+			"displacement": 0.5
+		},
+		{
+			"name": "Reef",
+			"material": "reef_rock.json",
+			"enabled": true,
+			"strength": 3,
+			"height": {
+				"min": -40,
+				"max": -1,
+				"fade": 0.6
+			},
+			"slope": {
+				"min": 0,
+				"max": 90,
+				"fade": 1
+			},
+			"shore": {
+				"min": -800,
+				"max": 800,
+				"fade": 0.4
+			},
+			"wetness": 0,
+			"flow": 0,
+			"curvature": 0,
+			"reef": 1,
+			"noise": 0.6,
+			"noise_scale": 4,
+			"displacement": 1,
+			"displacement_scale": 1
+		}
+	],
+	"wet": {
+		"on": true,
+		"start": 0.5,
+		"full": 0.3,
+		"end": -4,
+		"edge": 0.1,
+		"darken": 0.4,
+		"roughness": 0.5
+	},
+	"overgrow": {
+		"amount": 16,
+		"start": 3,
+		"full": 7,
+		"patches": 20,
+		"size": 5,
+		"ledges": 0.6
+	}
+}

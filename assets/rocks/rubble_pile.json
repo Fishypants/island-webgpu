@@ -1,0 +1,207 @@
+{
+	"name": "rubble_pile",
+	"grid": "medium",
+	"extent": 0.72,
+	"main_material": "granite_smooth.json",
+	"top_material": "soil.json",
+	"top_amount": 0.2,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "group",
+			"name": "Stones",
+			"enabled": true,
+			"op": "union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {},
+			"layers": [
+				{
+					"type": "ellipsoid",
+					"name": "Stone 1",
+					"enabled": true,
+					"op": "union",
+					"blend": 0.08,
+					"position": [
+						-0.2,
+						-0.52,
+						0.08
+					],
+					"rotation": [
+						10,
+						30,
+						0
+					],
+					"seed": 0,
+					"params": {
+						"radius_x": 0.2,
+						"radius_y": 0.14,
+						"radius_z": 0.18
+					}
+				},
+				{
+					"type": "ellipsoid",
+					"name": "Stone 2",
+					"enabled": true,
+					"op": "union",
+					"blend": 0.08,
+					"position": [
+						0.16,
+						-0.54,
+						-0.12
+					],
+					"rotation": [
+						-5,
+						70,
+						8
+					],
+					"seed": 0,
+					"params": {
+						"radius_x": 0.18,
+						"radius_y": 0.12,
+						"radius_z": 0.16
+					}
+				},
+				{
+					"type": "ellipsoid",
+					"name": "Stone 3",
+					"enabled": true,
+					"op": "union",
+					"blend": 0.08,
+					"position": [
+						0.04,
+						-0.38,
+						0.04
+					],
+					"rotation": [
+						15,
+						-20,
+						10
+					],
+					"seed": 0,
+					"params": {
+						"radius_x": 0.16,
+						"radius_y": 0.12,
+						"radius_z": 0.14
+					}
+				},
+				{
+					"type": "ellipsoid",
+					"name": "Stone 4",
+					"enabled": true,
+					"op": "union",
+					"blend": 0.08,
+					"position": [
+						0.28,
+						-0.56,
+						0.2
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"seed": 0,
+					"params": {
+						"radius_x": 0.14,
+						"radius_y": 0.1,
+						"radius_z": 0.12
+					}
+				},
+				{
+					"type": "ellipsoid",
+					"name": "Stone 5",
+					"enabled": true,
+					"op": "union",
+					"blend": 0.08,
+					"position": [
+						-0.08,
+						-0.56,
+						-0.28
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"seed": 0,
+					"params": {
+						"radius_x": 0.12,
+						"radius_y": 0.088,
+						"radius_z": 0.12
+					}
+				},
+				{
+					"type": "fracture",
+					"name": "Chips",
+					"enabled": true,
+					"op": "smooth union",
+					"blend": 0.08,
+					"position": [
+						0.04,
+						-0.48,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"seed": 17,
+					"params": {
+						"count": 10,
+						"distance": 0.3,
+						"variation": 0.16,
+						"smooth": 0.008,
+						"upward": 0.2
+					}
+				}
+			],
+			"collapsed": false
+		},
+		{
+			"type": "noise",
+			"name": "Grain",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 18,
+			"params": {
+				"amount": 0.05,
+				"scale": 0.08,
+				"octaves": 3,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	],
+	"lod_fractions": [
+		0.5,
+		0.25,
+		0.12,
+		0.06,
+		0.03
+	]
+}

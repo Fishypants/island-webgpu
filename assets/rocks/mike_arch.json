@@ -1,0 +1,259 @@
+{
+	"name": "Mike Arch",
+	"grid": "small",
+	"extent": 5.6,
+	"main_material": "limestone.json",
+	"top_material": "grass_moss.json",
+	"top_amount": 0.35,
+	"top_sharpness": 6,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "box",
+			"name": "Ridge",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				-1.6,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 4.4,
+				"size_y": 2.4,
+				"size_z": 1.4,
+				"round": 1.0
+			}
+		},
+		{
+			"type": "ellipsoid",
+			"name": "Opening",
+			"enabled": true,
+			"op": "smooth subtract",
+			"blend": 0.4,
+			"position": [
+				0,
+				-3.2,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 2.2,
+				"radius_y": 2.2,
+				"radius_z": 3.2
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Faces",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 14,
+			"params": {
+				"count": 8,
+				"distance": 3.8,
+				"variation": 0.6,
+				"smooth": 0.12,
+				"upward": 0.8
+			}
+		},
+		{
+			"type": "facet",
+			"name": "Facet (low poly)",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"triangles": 50,
+				"blend": 1
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Bedding",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 39,
+			"params": {
+				"spacing": 0.812,
+				"depth": 0.06,
+				"sharpness": 0.7,
+				"wobble": 1
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Weathering",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 16,
+			"params": {
+				"amount": 0.12,
+				"scale": 0.92,
+				"octaves": 5,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Noise displacement",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"amount": 1.072,
+				"scale": 4.352,
+				"octaves": 3,
+				"type": 0,
+				"lacunarity": 2.11,
+				"gain": 0.53
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Strata (layers)",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"spacing": 0.1,
+				"depth": 0.032,
+				"sharpness": 0.7,
+				"wobble": 0.3
+			}
+		},
+		{
+			"type": "box",
+			"name": "Rounded box",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0.528,
+				0
+			],
+			"rotation": [
+				1,
+				0,
+				8
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 2.98,
+				"size_y": 0.4,
+				"size_z": 0.76,
+				"round": 0.04
+			}
+		},
+		{
+			"type": "smooth",
+			"name": "Smooth",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius": 0.06,
+				"strength": 1
+			}
+		}
+	],
+	"lod_fractions": [
+		0.5,
+		0.25,
+		0.12,
+		0.06,
+		0.03
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"name": "kelp blade",
+	"base": [
+		0.09,
+		0.08,
+		0.02
+	],
+	"tip": [
+		0.2,
+		0.17,
+		0.04
+	],
+	"variation": [
+		0.16,
+		0.1,
+		0.03
+	],
+	"variation_share": 0.3,
+	"translucency": 1,
+	"transmit": [
+		0.75,
+		0.7,
+		0.12
+	],
+	"roughness": 0.45,
+	"edge_dark": 0.7,
+	"veins": 0.51,
+	"vein_count": 8
+}

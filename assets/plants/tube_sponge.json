@@ -1,0 +1,49 @@
+{
+	"name": "tube sponge",
+	"seed": 7,
+	"sway": {
+		"amount": 0,
+		"flutter": 0,
+		"flutter_speed": 1,
+		"blade_sway": 0,
+		"blade_lag": 0.8
+	},
+	"shading": {
+		"soft_normals": 0.2,
+		"base_shade": 0
+	},
+	"levels": [
+		{
+			"name": "tubes",
+			"type": "tube",
+			"count": 10,
+			"base_spread": 0.225,
+			"from": 0.1,
+			"to": 1,
+			"length": 0.75,
+			"length_random": 0.24,
+			"length_falloff": 0,
+			"radius": 0.095,
+			"taper": 1.3,
+			"flatness": 0,
+			"open_top": true,
+			"width": 0.03,
+			"width_peak": 0.4,
+			"angle": 19,
+			"angle_random": 20,
+			"arrangement": "spiral",
+			"gravity": -0.03,
+			"wobble": 26.5,
+			"twist": 0,
+			"strands": 1,
+			"strand_twist": 1,
+			"ruffle": 0,
+			"ruffle_size": 8,
+			"segments": 3,
+			"sides": 8,
+			"material": "sponge_purple.json",
+			"flutter": 0,
+			"sink": 0
+		}
+	]
+}

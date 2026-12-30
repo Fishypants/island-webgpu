@@ -1,0 +1,38 @@
+{
+	"name": "baitfish silver",
+	"back": [
+		0.05,
+		0.13,
+		0.17
+	],
+	"belly": [
+		0.8,
+		0.82,
+		0.84
+	],
+	"silver": 0.85,
+	"roughness": 0.28,
+	"translucency": 0.2,
+	"scales": 0.35,
+	"patterns": [
+		{
+			"type": "stripes",
+			"colour": [
+				0.25,
+				0.32,
+				0.36
+			],
+			"amount": 0.5,
+			"scale": 14,
+			"rotation": 0,
+			"along": [
+				0.1,
+				0.95
+			],
+			"height": [
+				0.05,
+				0.25
+			]
+		}
+	]
+}

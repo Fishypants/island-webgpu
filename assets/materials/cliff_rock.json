@@ -1,0 +1,1488 @@
+{
+	"name": "cliff_rock",
+	"tile_size": 5,
+	"stacks": {
+		"height": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Rock",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "rock",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "Settled sand",
+					"enabled": true,
+					"blend": "max",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "sand",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "Pebbles in the sand",
+					"enabled": true,
+					"blend": "add",
+					"opacity": 0.09,
+					"mask": "sand_mask",
+					"mask_invert": false,
+					"input": "pebbles",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "blue_noise",
+					"name": "Sand grain",
+					"enabled": true,
+					"blend": "add",
+					"opacity": 0.006,
+					"mask": "sand_mask",
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"scale": 900
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"albedo": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "From the rock height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "rock",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "gradient_map",
+					"name": "Rock colours",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#51483f",
+					"colour_b": "#cdb79c",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "scatter_info",
+					"name": "A shade per block",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 0.55,
+					"mask": null,
+					"mask_invert": false,
+					"input": "slabs",
+					"colour_a": "#8f8580",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"show": 0,
+						"spread": 4
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "Darker layer lines",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 0.25,
+					"mask": null,
+					"mask_invert": false,
+					"input": "lines",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Rust stains",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 0.28,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#8c8276",
+					"colour_b": "#a8754c",
+					"seed": 9,
+					"params": {
+						"scale": 3,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 6,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 2,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 20,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Speckle",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.35,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 2,
+					"params": {
+						"scale": 48,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 4,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 1.6,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "Pale worn edges",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.6,
+					"mask": null,
+					"mask_invert": false,
+					"input": "edges",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "solid",
+					"name": "Sand",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": "sand_mask",
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#c2a581",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Sand shades",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.25,
+					"mask": "sand_mask",
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"scale": 6,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 6,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 1,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Pebble colour",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 0.9,
+					"mask": "pebble_mask",
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#6e6258",
+					"colour_b": "#b59c84",
+					"seed": 3,
+					"params": {
+						"scale": 24,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 3,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 2,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 20,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"roughness": {
+			"layers": [
+				{
+					"type": "solid",
+					"name": "Rock",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#b8b8b8",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Variation",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.3,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"scale": 8,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 6,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 1,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "solid",
+					"name": "Sand",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": "sand_mask",
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#ececec",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"metallic": {
+			"layers": []
+		},
+		"normal": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "height",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "normal_from_height",
+					"name": "Normal",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"strength": 7
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"ao": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Height",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "height",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "ao_from_height",
+					"name": "AO",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 26,
+						"strength": 5
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"slabs": {
+			"layers": [
+				{
+					"type": "scatter",
+					"name": "Blocks",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 3,
+					"params": {
+						"scale": 6,
+						"shape": 5,
+						"density": 1,
+						"size_min": 1.55,
+						"size_max": 2,
+						"rotation": 0.04,
+						"value_min": 0.3,
+						"value_max": 1,
+						"elongation": 1.15,
+						"jitter": 0.8,
+						"angle": 6,
+						"sides": 5,
+						"bevel": 0.22,
+						"irregular": 0.35,
+						"tilt": 0.6,
+						"stretch": 2.2
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"offsets": {
+			"layers": [
+				{
+					"type": "scatter_info",
+					"name": "A random value per block",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "slabs",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"show": 0,
+						"spread": 4
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"lines": {
+			"layers": [
+				{
+					"type": "fractal",
+					"name": "Layer lines",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"scale": 9,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 7,
+						"lacunarity": 2,
+						"gain": 0.6,
+						"warp": 0,
+						"contrast": 1.6,
+						"stretch": 6,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0.25,
+						"in_high": 0.7,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "warp",
+					"name": "Shifted per block",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "offsets",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"intensity": 50,
+						"scale": 6,
+						"mode": 3,
+						"angle": 90
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "warp",
+					"name": "Wavy",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"intensity": 10,
+						"scale": 5,
+						"mode": 0,
+						"angle": 90
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"chips": {
+			"layers": [
+				{
+					"type": "fractal",
+					"name": "Chip noise",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 5,
+					"params": {
+						"scale": 7,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 4,
+						"lacunarity": 2,
+						"gain": 0.42,
+						"warp": 0,
+						"contrast": 2,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"rock": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Blocks",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "slabs",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "scatter_info",
+					"name": "A tilt per block",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 0.35,
+					"mask": null,
+					"mask_invert": false,
+					"input": "slabs",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"show": 1,
+						"spread": 4
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "scatter_info",
+					"name": "Cracks between blocks",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 0.42,
+					"mask": null,
+					"mask_invert": false,
+					"input": "slabs",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"show": 2,
+						"spread": 12
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "Layer lines",
+					"enabled": true,
+					"blend": "subtract",
+					"opacity": 0.24,
+					"mask": null,
+					"mask_invert": false,
+					"input": "lines",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "slope_blur",
+					"name": "Big chips",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "chips",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 24,
+						"mode": 1,
+						"samples": 48,
+						"input_strength": 3
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "slope_blur",
+					"name": "Small chips",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 0.8,
+					"mask": null,
+					"mask_invert": false,
+					"input": "fine_chips",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 8,
+						"mode": 1,
+						"samples": 32,
+						"input_strength": 3
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "slope_blur",
+					"name": "Worn",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "chips",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 3,
+						"mode": 0,
+						"samples": 16,
+						"input_strength": 3
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fractal",
+					"name": "Lumps",
+					"enabled": true,
+					"blend": "overlay",
+					"opacity": 0.16,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"scale": 10,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 8,
+						"lacunarity": 2,
+						"gain": 0.6,
+						"warp": 0,
+						"contrast": 1,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"sand": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Rock",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "rock",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "fill",
+					"name": "Sand settling",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 14,
+						"depth": 0.24,
+						"ledge": 14,
+						"angle": -90,
+						"level": 0.035
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"sand_mask": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Sand",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "sand",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "minus rock",
+					"enabled": true,
+					"blend": "subtract",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "rock",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "levels",
+					"name": "Edge",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"in_low": 0,
+						"in_high": 0.03,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"edges": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Rock",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "rock",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "curvature",
+					"name": "Edges",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"radius": 4,
+						"strength": 3
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"fine_chips": {
+			"layers": [
+				{
+					"type": "fractal",
+					"name": "Fine chip noise",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 8,
+					"params": {
+						"scale": 30,
+						"base": 1,
+						"fractal": 0,
+						"octaves": 4,
+						"lacunarity": 2,
+						"gain": 0.5,
+						"warp": 0,
+						"contrast": 2,
+						"stretch": 1,
+						"stretch_way": 0
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"pebbles": {
+			"layers": [
+				{
+					"type": "scatter",
+					"name": "Small pebbles",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 4,
+					"params": {
+						"scale": 46,
+						"shape": 3,
+						"density": 0.2,
+						"size_min": 0.25,
+						"size_max": 0.9,
+						"rotation": 1,
+						"value_min": 0.3,
+						"value_max": 0.6,
+						"elongation": 1.3,
+						"jitter": 1,
+						"angle": 0,
+						"sides": 5,
+						"bevel": 0.4,
+						"irregular": 0.5,
+						"tilt": 0,
+						"stretch": 1
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "scatter",
+					"name": "Bigger stones",
+					"enabled": true,
+					"blend": "max",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 11,
+					"params": {
+						"scale": 16,
+						"shape": 5,
+						"density": 0.3,
+						"size_min": 0.3,
+						"size_max": 0.8,
+						"rotation": 1,
+						"value_min": 0.6,
+						"value_max": 1,
+						"elongation": 1.3,
+						"jitter": 1,
+						"angle": 0,
+						"sides": 6,
+						"bevel": 0.6,
+						"irregular": 0.8,
+						"tilt": 0.3,
+						"stretch": 1
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		},
+		"pebble_mask": {
+			"layers": [
+				{
+					"type": "stack_input",
+					"name": "Pebbles",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "pebbles",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "levels",
+					"name": "Edge",
+					"enabled": true,
+					"blend": "normal",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": null,
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {
+						"in_low": 0.08,
+						"in_high": 0.25,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1
+					},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				},
+				{
+					"type": "stack_input",
+					"name": "only in the sand",
+					"enabled": true,
+					"blend": "multiply",
+					"opacity": 1,
+					"mask": null,
+					"mask_invert": false,
+					"input": "sand_mask",
+					"colour_a": "#000000",
+					"colour_b": "#ffffff",
+					"seed": 0,
+					"params": {},
+					"adjust": {
+						"in_low": 0,
+						"in_high": 1,
+						"gamma": 1,
+						"out_low": 0,
+						"out_high": 1,
+						"invert": false,
+						"blur": 0,
+						"warp": 0,
+						"warp_scale": 6
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,156 @@
+{
+	"name": "sea_stack",
+	"grid": "hero",
+	"extent": 4.8,
+	"main_material": "limestone.json",
+	"top_material": "grass_moss.json",
+	"top_amount": 0.3,
+	"top_sharpness": 6,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "cylinder",
+			"name": "Column",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				-0.4,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius": 1.6,
+				"height": 4,
+				"round": 0.8
+			}
+		},
+		{
+			"type": "ellipsoid",
+			"name": "Cap",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.6,
+			"position": [
+				0.12,
+				3.2,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"radius_x": 1.84,
+				"radius_y": 1.0,
+				"radius_z": 1.68
+			}
+		},
+		{
+			"type": "undercut",
+			"name": "Wave notch",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 0,
+			"params": {
+				"height": -3.8,
+				"depth": 0.48,
+				"width": 0.4
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Cliff faces",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 11,
+			"params": {
+				"count": 9,
+				"distance": 1.52,
+				"variation": 0.32,
+				"smooth": 0.08,
+				"upward": 0.85
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Bedding",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 12,
+			"params": {
+				"spacing": 0.44,
+				"depth": 0.072,
+				"sharpness": 0.7,
+				"wobble": 0.4
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Weathering",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 13,
+			"params": {
+				"amount": 0.14,
+				"scale": 1.2,
+				"octaves": 5,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	]
+}

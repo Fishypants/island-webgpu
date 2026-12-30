@@ -1,0 +1,270 @@
+{
+	"name": "Silver baitfish",
+	"body": {
+		"side_profile": {
+			"top": [
+				[
+					0,
+					0
+				],
+				[
+					0.04,
+					0.045
+				],
+				[
+					0.15,
+					0.085
+				],
+				[
+					0.35,
+					0.1
+				],
+				[
+					0.6,
+					0.075
+				],
+				[
+					0.85,
+					0.03
+				],
+				[
+					1,
+					0.022
+				]
+			],
+			"bottom": [
+				[
+					0,
+					-0.012
+				],
+				[
+					0.04,
+					-0.04
+				],
+				[
+					0.15,
+					-0.075
+				],
+				[
+					0.35,
+					-0.085
+				],
+				[
+					0.6,
+					-0.06
+				],
+				[
+					0.85,
+					-0.022
+				],
+				[
+					1,
+					-0.018
+				]
+			]
+		},
+		"top_profile": [
+			[
+				0,
+				0
+			],
+			[
+				0.04,
+				0.035
+			],
+			[
+				0.15,
+				0.06
+			],
+			[
+				0.35,
+				0.065
+			],
+			[
+				0.6,
+				0.045
+			],
+			[
+				0.85,
+				0.016
+			],
+			[
+				1,
+				0.01
+			]
+		],
+		"slices": 20,
+		"around": 12,
+		"material": "baitfish_silver.json"
+	},
+	"fins": [
+		{
+			"type": "tail",
+			"outline": [
+				[
+					0,
+					0.02
+				],
+				[
+					0.16,
+					0.12
+				],
+				[
+					0.2,
+					0.115
+				],
+				[
+					0.1,
+					0
+				],
+				[
+					0.2,
+					-0.115
+				],
+				[
+					0.16,
+					-0.12
+				],
+				[
+					0,
+					-0.02
+				]
+			],
+			"attach": 1,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 1,
+			"flutter": 0,
+			"material": "baitfish_fin.json"
+		},
+		{
+			"type": "dorsal",
+			"outline": [
+				[
+					0,
+					0
+				],
+				[
+					0.02,
+					0.06
+				],
+				[
+					0.06,
+					0.055
+				],
+				[
+					0.1,
+					0
+				]
+			],
+			"attach": 0.4,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 0.9,
+			"flutter": 0,
+			"material": "baitfish_fin.json"
+		},
+		{
+			"type": "anal",
+			"outline": [
+				[
+					0,
+					0
+				],
+				[
+					0.02,
+					0.035
+				],
+				[
+					0.06,
+					0.03
+				],
+				[
+					0.08,
+					0
+				]
+			],
+			"attach": 0.6,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 1,
+			"flutter": 0,
+			"material": "baitfish_fin.json"
+		},
+		{
+			"type": "pectoral",
+			"outline": [
+				[
+					0,
+					0.005
+				],
+				[
+					0.05,
+					0.035
+				],
+				[
+					0.08,
+					0.03
+				],
+				[
+					0.05,
+					0
+				]
+			],
+			"attach": 0.2,
+			"angle": -25,
+			"bend": 0.3,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 0.3,
+			"flutter": 0.01,
+			"material": "baitfish_fin.json"
+		}
+	],
+	"swim": {
+		"wave_length": 1,
+		"amplitude": 0.1,
+		"beats_per_length": 0.3
+	},
+	"behaviour": {
+		"size": [
+			0.16,
+			0.26
+		],
+		"speed": 0.4,
+		"depth": [
+			1.2,
+			12
+		],
+		"school_radius": [
+			2.5,
+			6
+		],
+		"school_size": [
+			40,
+			150
+		]
+	},
+	"boids": {
+		"sight": 2,
+		"space": 2.5,
+		"alignment": 1,
+		"cohesion": 0.5,
+		"separation": 2.5,
+		"goal": 0.3,
+		"turn_rate": 3,
+		"acceleration": 1.5,
+		"flee_distance": 2,
+		"flee_strength": 1
+	}
+}

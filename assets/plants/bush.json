@@ -1,0 +1,48 @@
+{
+	"name": "bush",
+	"seed": 2,
+	"form": "bush",
+	"sway": {
+		"amount": 1,
+		"flutter": 1,
+		"flutter_speed": 1,
+		"blade_sway": 0.6,
+		"blade_lag": 0.2,
+		"limb_sway": 1,
+		"branch_sway": 1,
+		"limb_bend": 0
+	},
+	"shading": {
+		"soft_normals": 0,
+		"base_shade": 0.5,
+		"blob_normals": 0.9,
+		"blob_size": 1,
+		"crown_shade": 0.4,
+		"leaf_normals": 0.6,
+		"sheen": 0.35
+	},
+	"levels": [
+		{
+			"name": "branches",
+			"type": "card",
+			"count": 26,
+			"base_spread": 0.14,
+			"length": 1.05,
+			"length_random": 0.32,
+			"angle": 22,
+			"angle_random": 24,
+			"gravity": 0.05,
+			"wobble": 0,
+			"crooked": 0,
+			"segments": 4,
+			"spray": "bush_branch.json",
+			"material": "bush_canopy.json",
+			"flutter": 0.5,
+			"roll_random": 70,
+			"bend_width": 80,
+			"bend_length": 28,
+			"segments_across": 4,
+			"face_sun": 0.3
+		}
+	]
+}

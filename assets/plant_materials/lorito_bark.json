@@ -1,0 +1,31 @@
+{
+	"name": "lorito bark",
+	"base": [
+		0.2,
+		0.165,
+		0.125
+	],
+	"tip": [
+		0.17,
+		0.145,
+		0.105
+	],
+	"variation": [
+		0.1,
+		0.1,
+		0.05
+	],
+	"variation_share": 0,
+	"translucency": 0,
+	"transmit": [
+		1,
+		1,
+		1
+	],
+	"roughness": 0.9,
+	"edge_dark": 0,
+	"veins": 0,
+	"vein_count": 1,
+	"glow": 0,
+	"bark": 0.7
+}

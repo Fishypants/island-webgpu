@@ -1,0 +1,274 @@
+{
+	"name": "Reef fish",
+	"body": {
+		"side_profile": {
+			"top": [
+				[
+					0,
+					0
+				],
+				[
+					0.05,
+					0.09
+				],
+				[
+					0.2,
+					0.2
+				],
+				[
+					0.45,
+					0.22
+				],
+				[
+					0.7,
+					0.15
+				],
+				[
+					0.88,
+					0.05
+				],
+				[
+					1,
+					0.04
+				]
+			],
+			"bottom": [
+				[
+					0,
+					-0.02
+				],
+				[
+					0.05,
+					-0.08
+				],
+				[
+					0.2,
+					-0.17
+				],
+				[
+					0.45,
+					-0.19
+				],
+				[
+					0.7,
+					-0.12
+				],
+				[
+					0.88,
+					-0.04
+				],
+				[
+					1,
+					-0.035
+				]
+			]
+		},
+		"top_profile": [
+			[
+				0,
+				0
+			],
+			[
+				0.05,
+				0.04
+			],
+			[
+				0.2,
+				0.08
+			],
+			[
+				0.45,
+				0.085
+			],
+			[
+				0.7,
+				0.06
+			],
+			[
+				0.88,
+				0.02
+			],
+			[
+				1,
+				0.012
+			]
+		],
+		"slices": 20,
+		"around": 12,
+		"material": "reef_blue_yellow.json"
+	},
+	"fins": [
+		{
+			"type": "tail",
+			"outline": [
+				[
+					0,
+					0.04
+				],
+				[
+					0.12,
+					0.13
+				],
+				[
+					0.17,
+					0.12
+				],
+				[
+					0.15,
+					0
+				],
+				[
+					0.17,
+					-0.12
+				],
+				[
+					0.12,
+					-0.13
+				],
+				[
+					0,
+					-0.04
+				]
+			],
+			"attach": 1,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 1,
+			"flutter": 0,
+			"material": "reef_yellow_fin.json"
+		},
+		{
+			"type": "dorsal",
+			"outline": [
+				[
+					0,
+					0
+				],
+				[
+					0.05,
+					0.08
+				],
+				[
+					0.25,
+					0.1
+				],
+				[
+					0.42,
+					0.06
+				],
+				[
+					0.45,
+					0
+				]
+			],
+			"attach": 0.22,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0.004,
+			"ripple_size": 0.06,
+			"follow": 0.8,
+			"flutter": 0,
+			"material": "reef_yellow_fin.json"
+		},
+		{
+			"type": "anal",
+			"outline": [
+				[
+					0,
+					0
+				],
+				[
+					0.05,
+					0.06
+				],
+				[
+					0.2,
+					0.07
+				],
+				[
+					0.25,
+					0
+				]
+			],
+			"attach": 0.55,
+			"angle": 0,
+			"bend": 0,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 1,
+			"flutter": 0,
+			"material": "reef_yellow_fin.json"
+		},
+		{
+			"type": "pectoral",
+			"outline": [
+				[
+					0,
+					0.01
+				],
+				[
+					0.08,
+					0.06
+				],
+				[
+					0.13,
+					0.04
+				],
+				[
+					0.08,
+					0
+				]
+			],
+			"attach": 0.25,
+			"angle": -15,
+			"bend": 0.2,
+			"twist": 0,
+			"ripple": 0,
+			"ripple_size": 0.1,
+			"follow": 0.2,
+			"flutter": 0.02,
+			"material": "reef_yellow_fin.json"
+		}
+	],
+	"swim": {
+		"wave_length": 1.1,
+		"amplitude": 0.05,
+		"beats_per_length": 0.7
+	},
+	"behaviour": {
+		"size": [
+			0.25,
+			0.4
+		],
+		"speed": 0.4,
+		"depth": [
+			0.8,
+			8
+		],
+		"school_radius": [
+			1.5,
+			3
+		],
+		"school_size": [
+			3,
+			12
+		]
+	},
+	"boids": {
+		"sight": 3,
+		"space": 4,
+		"alignment": 0.3,
+		"cohesion": 0.4,
+		"separation": 1.2,
+		"goal": 0.2,
+		"turn_rate": 1.5,
+		"acceleration": 0.5,
+		"flee_distance": 2.5,
+		"flee_strength": 1
+	}
+}

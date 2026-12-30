@@ -1,0 +1,134 @@
+{
+	"name": "limestone_chunk",
+	"grid": "medium",
+	"extent": 0.56,
+	"main_material": "granite_smooth.json",
+	"top_material": null,
+	"top_amount": 0.5,
+	"top_sharpness": 4,
+	"top_noise": 0.5,
+	"layers": [
+		{
+			"type": "box",
+			"name": "Block",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				-0.2,
+				0
+			],
+			"rotation": [
+				0,
+				20,
+				4
+			],
+			"seed": 0,
+			"params": {
+				"size_x": 0.36,
+				"size_y": 0.28,
+				"size_z": 0.32,
+				"round": 0.06
+			}
+		},
+		{
+			"type": "fracture",
+			"name": "Breaks",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 7,
+			"params": {
+				"count": 5,
+				"distance": 0.3,
+				"variation": 0.1,
+				"smooth": 0.008,
+				"upward": 0.5
+			}
+		},
+		{
+			"type": "strata",
+			"name": "Bedding",
+			"enabled": false,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				6
+			],
+			"seed": 8,
+			"params": {
+				"spacing": 0.072,
+				"depth": 0.014,
+				"sharpness": 0.75,
+				"wobble": 0.3
+			}
+		},
+		{
+			"type": "pitting",
+			"name": "Solution pits",
+			"enabled": false,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 9,
+			"params": {
+				"scale": 0.032,
+				"depth": 0.008,
+				"coverage": 0.5
+			}
+		},
+		{
+			"type": "noise",
+			"name": "Lumps",
+			"enabled": true,
+			"op": "smooth union",
+			"blend": 0.08,
+			"position": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"seed": 10,
+			"params": {
+				"amount": 0.016,
+				"scale": 0.24,
+				"octaves": 4,
+				"type": 0,
+				"lacunarity": 2,
+				"gain": 0.5
+			}
+		}
+	]
+}

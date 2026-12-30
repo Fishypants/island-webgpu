@@ -1,0 +1,51 @@
+{
+	"name": "palm leaf",
+	"base": [
+		0.045,
+		0.105,
+		0.018
+	],
+	"tip": [
+		0.085,
+		0.15,
+		0.022
+	],
+	"variation": [
+		0.12,
+		0.15,
+		0.025
+	],
+	"variation_share": 0,
+	"translucency": 1,
+	"transmit": [
+		0.95,
+		1,
+		0.12
+	],
+	"roughness": 0.66,
+	"edge_dark": 0.1,
+	"veins": 0.35,
+	"vein_count": 2,
+	"side_veins": 0,
+	"ribs": 0,
+	"glow": 0,
+	"bark": 0,
+	"dry": 0.15,
+	"dry_yellow": [
+		0.29,
+		0.22,
+		0.026
+	],
+	"dry_brown": [
+		0.25,
+		0.14,
+		0.065
+	],
+	"dry_older": 0.6,
+	"dry_ahead": 0.5,
+	"dry_edges": 0.15,
+	"dry_end": 0.5,
+	"dry_ragged": 0.5,
+	"rings": 0,
+	"ring_count": 12
+}

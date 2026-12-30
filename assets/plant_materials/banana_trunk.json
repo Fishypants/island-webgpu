@@ -1,0 +1,35 @@
+{
+	"name": "banana trunk",
+	"base": [
+		0.13,
+		0.09,
+		0.035
+	],
+	"tip": [
+		0.12,
+		0.17,
+		0.04
+	],
+	"variation": [
+		0.1,
+		0.1,
+		0.05
+	],
+	"variation_share": 0,
+	"translucency": 0,
+	"transmit": [
+		1.1,
+		1.3,
+		0.3
+	],
+	"roughness": 0.75,
+	"edge_dark": 0.1,
+	"veins": 0,
+	"vein_count": 2,
+	"side_veins": 0,
+	"ribs": 0,
+	"glow": 0,
+	"bark": 0.35,
+	"rings": 0.2,
+	"ring_count": 3
+}

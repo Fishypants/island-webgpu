@@ -1,0 +1,18 @@
+{
+	"name": "jack fin",
+	"back": [
+		0.15,
+		0.18,
+		0.2
+	],
+	"belly": [
+		0.35,
+		0.38,
+		0.4
+	],
+	"silver": 0.0,
+	"roughness": 0.45,
+	"translucency": 0.4,
+	"scales": 0.0,
+	"patterns": []
+}

@@ -1,0 +1,44 @@
+{
+	"name": "barrel sponge",
+	"seed": 9,
+	"sway": {
+		"amount": 0,
+		"flutter": 0,
+		"flutter_speed": 1,
+		"blade_sway": 0,
+		"blade_lag": 0.8
+	},
+	"levels": [
+		{
+			"name": "barrel",
+			"type": "tube",
+			"count": 1,
+			"base_spread": 0,
+			"from": 0.1,
+			"to": 1,
+			"length": 0.75,
+			"length_random": 0.3,
+			"length_falloff": 0,
+			"radius": 0.32,
+			"taper": 1.25,
+			"flatness": 0,
+			"open_top": true,
+			"width": 0.03,
+			"width_peak": 0.4,
+			"angle": 4,
+			"angle_random": 6,
+			"arrangement": "spiral",
+			"gravity": -1,
+			"wobble": 4,
+			"twist": 0,
+			"strands": 1,
+			"strand_twist": 1,
+			"ruffle": 0,
+			"ruffle_size": 8,
+			"segments": 3,
+			"sides": 9,
+			"material": "sponge_tan.json",
+			"flutter": 0
+		}
+	]
+}
