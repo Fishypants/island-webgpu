@@ -135,8 +135,6 @@ assets/         materials, plants, rocks, fish and placement rules, as JSON
 DESIGN.md       the working design document, in much more detail
 ```
 
-The only image files used are three small sprites for spray, mist and foam.
-
 ## References
 
 - Tessendorf, *Simulating Ocean Water* (2001)
