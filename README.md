@@ -4,9 +4,9 @@
 
 Fly over the jungle, follow the waves as they break and run up the beach, then dive under the surface to the reef. The terrain, rocks, plants, corals, fish, clouds and materials are all generated on your graphics card when the page loads. There are no 3D models, no scanned textures, no game engine and no libraries: just JavaScript and WebGPU shaders.
 
-**[Launch the live demo](https://Fishypants.github.io/island-webgpu/)** &nbsp;|&nbsp; **[Watch the trailer](https://youtu.be/VIDEO_ID)**
+**[Launch the live demo](https://Fishypants.github.io/island-webgpu/)** &nbsp;|&nbsp; **[Watch the trailer](https://youtu.be/PCp8lV9UalA)**
 
-[![The island from above](screenshots/island_webgpu_screen_00.jpg)](https://youtu.be/VIDEO_ID)
+[![The island from above](screenshots/island_webgpu_screen_00.jpg)](https://youtu.be/PCp8lV9UalA)
 
 | | |
 |---|---|
@@ -34,12 +34,14 @@ A dedicated graphics card is strongly recommended. If it runs slowly, open the *
 
 ### Running it locally
 
-The project is made of separate files, so it needs a small web server:
+1. Click the green **Code** button at the top of this page, choose **Download ZIP**, and unzip it. (Or clone the repository.)
+2. Start a small local web server. Browsers block pages like this one when they are opened straight from disk, so double-clicking `index.html` won't work.
+   - **Windows:** double-click `start_server.bat`. It opens the island in your browser, with nothing to install. If Windows warns you about the file, click **More info**, then **Run anyway**.
+   - **Mac, Linux or Windows with Python 3:** run `python3 -m http.server 8000` in the project folder (on Windows, `python`), then open <http://localhost:8000>.
+3. Make sure it opened in Chrome or Edge. If not, copy the address over.
+4. When you're done, close the server window to stop it.
 
-- **Windows:** double-click `start_server.bat`. It starts a server and opens your browser. Nothing to install.
-- **Anywhere with Python:** run `python -m http.server 8000` in this folder and open <http://localhost:8000>.
-
-To save your work from the editors straight into the project, use `start_server.bat`. Anywhere else, they download the file instead.
+The editors can save straight into the project when you use `start_server.bat`. Anywhere else, including the live demo, saving downloads the file instead.
 
 ## Controls
 
