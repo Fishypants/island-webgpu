@@ -32,7 +32,7 @@ const SPECIES_STRIDE = 10;
 const SLOT_STRIDE = 4;
 const GRID_CELLS = 16384;
 
-// the simulation's bindings (one layout shared by its entry points)
+// the simulation's bindings
 const SIM_BINDINGS = [
 	'uniform',                // 0 simulation settings
 	'read_only_storage',      // 1 species table
@@ -51,6 +51,12 @@ const SIM_BINDINGS = [
 	'storage',                // 14 live schools per spawner
 	'texture',                // 15 terrain masks b (alpha: distance from the coast)
 ];
+// Three layouts, so none has more than 8 storage buffers (see 'pipeline_layout' in resources.js).
+const SIM_STORAGE = {
+	schools: [ 1, 2, 3, 4, 6, 9, 13, 14 ],   // clear, schools, draw args
+	grid: [ 2, 9, 10, 11, 12 ],              // sorting the fish into the grid
+	move: [ 1, 2, 3, 4, 5, 9, 10, 11 ],      // moving the fish
+};
 
 export const FISH_DEFAULTS = {
 	show: true,
@@ -71,7 +77,7 @@ export async function createFish( device, renderer, terrain ) {
 		frame: 0,
 		fill_frames: 0,        // frames left of spawning anywhere near the camera (not only in the shell)
 		last_camera: null,
-		sim_group: null,
+		sim_groups: null,      // a bind group per SIM_STORAGE entry
 		draw_groups: null,
 		bound_height: null,
 	};
@@ -93,14 +99,16 @@ export async function createFish( device, renderer, terrain ) {
 
 	// the simulation passes
 	const sim_module = await createResource( device, 'shader', { label: 'fish_sim.wgsl', code: await loadShaderSource( 'fish/fish_sim.wgsl' ) } );
-	const sim_layout = await createResource( device, 'pipeline_layout', { label: 'fish simulation', bindings: SIM_BINDINGS } );
-	fish.clear_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish clear', module: sim_module, entry: 'cs_clear', layout: sim_layout } );
-	fish.schools_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish schools', module: sim_module, entry: 'cs_schools', layout: sim_layout } );
-	fish.fish_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish move', module: sim_module, entry: 'cs_fish', layout: sim_layout } );
-	fish.count_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid count', module: sim_module, entry: 'cs_count', layout: sim_layout } );
-	fish.offsets_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid offsets', module: sim_module, entry: 'cs_offsets', layout: sim_layout } );
-	fish.sort_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid sort', module: sim_module, entry: 'cs_sort', layout: sim_layout } );
-	fish.args_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish draw args', module: sim_module, entry: 'cs_args', layout: sim_layout } );
+	const schools_layout = await createResource( device, 'pipeline_layout', { label: 'fish schools', bindings: SIM_BINDINGS, storage: SIM_STORAGE.schools } );
+	const grid_layout = await createResource( device, 'pipeline_layout', { label: 'fish grid', bindings: SIM_BINDINGS, storage: SIM_STORAGE.grid } );
+	const move_layout = await createResource( device, 'pipeline_layout', { label: 'fish move', bindings: SIM_BINDINGS, storage: SIM_STORAGE.move } );
+	fish.clear_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish clear', module: sim_module, entry: 'cs_clear', layout: schools_layout } );
+	fish.schools_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish schools', module: sim_module, entry: 'cs_schools', layout: schools_layout } );
+	fish.fish_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish move', module: sim_module, entry: 'cs_fish', layout: move_layout } );
+	fish.count_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid count', module: sim_module, entry: 'cs_count', layout: grid_layout } );
+	fish.offsets_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid offsets', module: sim_module, entry: 'cs_offsets', layout: grid_layout } );
+	fish.sort_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish grid sort', module: sim_module, entry: 'cs_sort', layout: grid_layout } );
+	fish.args_pipeline = await createResource( device, 'compute_pipeline', { label: 'fish draw args', module: sim_module, entry: 'cs_args', layout: schools_layout } );
 
 	// drawing: one draw per species, each with a small buffer saying which species it is
 	const draw_module = await createResource( device, 'shader', { label: 'fish.wgsl', code: await loadShaderSource( 'fish/fish.wgsl' ) } );
@@ -234,28 +242,29 @@ export async function encodeFish( encoder, fish, settings, camera_position, time
 	}
 	if ( fish.bound_height !== terrain.height_texture ) {
 		fish.bound_height = terrain.height_texture;
-		fish.sim_group = await createResource( fish.device, 'bind_group', {
-			label: 'fish simulation',
-			pipeline: fish.schools_pipeline,
-			bindings: {
-				0: fish.sim_buffer,
-				1: fish.species_buffer,
-				2: fish.fish_buffer,
-				3: fish.school_buffer,
-				4: fish.count_buffer,
-				5: fish.list_buffer,
-				6: fish.args_buffer,
-				7: terrain.info_buffer,
-				8: terrain.height_texture,
-				9: fish.cell_count_buffer,
-				10: fish.cell_start_buffer,
-				11: fish.sorted_buffer,
-				12: fish.fish_cell_buffer,
-				13: fish.spawner_buffer,
-				14: fish.spawner_count_buffer,
-				15: terrain.mask_b,
-			},
-		} );
+		const bindings = {
+			0: fish.sim_buffer,
+			1: fish.species_buffer,
+			2: fish.fish_buffer,
+			3: fish.school_buffer,
+			4: fish.count_buffer,
+			5: fish.list_buffer,
+			6: fish.args_buffer,
+			7: terrain.info_buffer,
+			8: terrain.height_texture,
+			9: fish.cell_count_buffer,
+			10: fish.cell_start_buffer,
+			11: fish.sorted_buffer,
+			12: fish.fish_cell_buffer,
+			13: fish.spawner_buffer,
+			14: fish.spawner_count_buffer,
+			15: terrain.mask_b,
+		};
+		fish.sim_groups = {
+			schools: await createResource( fish.device, 'bind_group', { label: 'fish schools', pipeline: fish.schools_pipeline, bindings: bindings, storage: SIM_STORAGE.schools } ),
+			grid: await createResource( fish.device, 'bind_group', { label: 'fish grid', pipeline: fish.count_pipeline, bindings: bindings, storage: SIM_STORAGE.grid } ),
+			move: await createResource( fish.device, 'bind_group', { label: 'fish move', pipeline: fish.fish_pipeline, bindings: bindings, storage: SIM_STORAGE.move } ),
+		};
 	}
 	fish.frame++;
 	// at the start, and after the camera jumps (more than 20 m in a frame), schools may spawn
@@ -275,19 +284,22 @@ export async function encodeFish( encoder, fish, settings, camera_position, time
 		fish.spawner_count, fish.frame % 2, 0, 0,
 	] ) );
 	const pass = encoder.beginComputePass( { label: 'fish simulation' } );
-	pass.setBindGroup( 0, fish.sim_group );
+	pass.setBindGroup( 0, fish.sim_groups.schools );
 	pass.setPipeline( fish.clear_pipeline );
 	pass.dispatchWorkgroups( GRID_CELLS / 64 );
 	pass.setPipeline( fish.schools_pipeline );
 	pass.dispatchWorkgroups( Math.ceil( MAX_FISH / BLOCK_SIZE / 64 ) );
+	pass.setBindGroup( 0, fish.sim_groups.grid );
 	pass.setPipeline( fish.count_pipeline );
 	pass.dispatchWorkgroups( MAX_FISH / 64 );
 	pass.setPipeline( fish.offsets_pipeline );
 	pass.dispatchWorkgroups( 1 );
 	pass.setPipeline( fish.sort_pipeline );
 	pass.dispatchWorkgroups( MAX_FISH / 64 );
+	pass.setBindGroup( 0, fish.sim_groups.move );
 	pass.setPipeline( fish.fish_pipeline );
 	pass.dispatchWorkgroups( Math.ceil( MAX_FISH / 64 ) );
+	pass.setBindGroup( 0, fish.sim_groups.schools );
 	pass.setPipeline( fish.args_pipeline );
 	pass.dispatchWorkgroups( 1 );
 	pass.end();
@@ -295,7 +307,7 @@ export async function encodeFish( encoder, fish, settings, camera_position, time
 
 // Each species' live fish, one indirect draw each, in the scene pass.
 export function drawFish( pass, fish, settings ) {
-	if ( !settings.show || !fish.sim_group || !fish.draw_groups ) {
+	if ( !settings.show || !fish.sim_groups || !fish.draw_groups ) {
 		return;
 	}
 	pass.setPipeline( fish.draw_pipeline );

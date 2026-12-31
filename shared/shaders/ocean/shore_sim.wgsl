@@ -194,8 +194,7 @@ fn cs_init( @builtin( global_invocation_id ) id : vec3u ) {
 	ground[ index ] = bed;
 	depth_src[ index ] = max( -bed, 0.0 );
 	depth_dst[ index ] = max( -bed, 0.0 );
-	foam_src[ index ] = vec4f( 0.0 );
-	foam_dst[ index ] = vec4f( 0.0 );
+	// (the foam is cleared by shore_sim.js: it would be one storage buffer too many here)
 }
 
 // Foam, carried by the water like a dye: traced back along the flow (semi-Lagrangian), made where

@@ -23,6 +23,10 @@ import { TERRAIN_SIZE } from './terrain.js';
 export const SHORE_SIM_SIZE = 1024;      // cells per side (about 0.8 m each over the 800 m terrain)
 const PARAM_FLOATS = 12;
 const PASSES = [ 'cs_init', 'cs_foam', 'cs_advect', 'cs_height', 'cs_velocity', 'cs_output' ];
+// Two layouts, so neither has more than 8 storage buffers (see 'pipeline_layout' in resources.js):
+// cs_foam has its own, the other passes share one.
+const WATER_STORAGE = [ 7, 8, 9, 10, 11, 12, 13, 18 ];
+const FOAM_STORAGE = [ 7, 8, 10, 12, 17, 18 ];
 
 export async function createShoreSim( device, terrain, ocean ) {
 	const n = SHORE_SIM_SIZE;
@@ -31,13 +35,13 @@ export async function createShoreSim( device, terrain, ocean ) {
 		terrain: terrain,
 		ocean: ocean,
 		size: n,
-		groups: null,            // [ A -> B, B -> A ]
+		groups: null,            // [ A -> B, B -> A ], each { water, foam }
 		current: 0,              // which group the next step uses (0: read A, write B)
 		bound_height: null,
 		needs_reset: true,
 	};
 	const storage = async ( label, count ) => {
-		return createResource( device, 'buffer', { label: 'shore sim ' + label, size: count * 4, usage: GPUBufferUsage.STORAGE } );
+		return createResource( device, 'buffer', { label: 'shore sim ' + label, size: count * 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST } );
 	};
 	sim.params = await createResource( device, 'buffer', { label: 'shore sim params', size: PARAM_FLOATS * 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST } );
 	sim.ground = await storage( 'ground', n * n );
@@ -60,18 +64,17 @@ export async function createShoreSim( device, terrain, ocean ) {
 		usage: GPUTextureUsage.STORAGE_BINDING | GPUTextureUsage.TEXTURE_BINDING,
 	} );
 	const module = await createResource( device, 'shader', { label: 'shore_sim.wgsl', code: await loadShaderSource( 'ocean/shore_sim.wgsl' ) } );
-	// one layout shared by every pass, so one bind group (per direction) serves them all
-	const layout = await createResource( device, 'pipeline_layout', {
-		label: 'shore sim',
-		bindings: [
-			'uniform', 'uniform', 'uniform', 'unfilterable_texture', 'texture', 'sampler', 'uniform',
-			'storage', 'storage', 'storage', 'storage', 'storage', 'storage', 'storage',
-			'storage_texture:rgba16float', 'texture:2d-array', 'sampler',
-			'storage', 'storage', 'storage_texture:rgba8unorm',
-		],
-	} );
+	const bindings = [
+		'uniform', 'uniform', 'uniform', 'unfilterable_texture', 'texture', 'sampler', 'uniform',
+		'storage', 'storage', 'storage', 'storage', 'storage', 'storage', 'storage',
+		'storage_texture:rgba16float', 'texture:2d-array', 'sampler',
+		'storage', 'storage', 'storage_texture:rgba8unorm',
+	];
+	const water_layout = await createResource( device, 'pipeline_layout', { label: 'shore sim water', bindings: bindings, storage: WATER_STORAGE } );
+	const foam_layout = await createResource( device, 'pipeline_layout', { label: 'shore sim foam', bindings: bindings, storage: FOAM_STORAGE } );
 	sim.pipelines = {};
 	for ( const entry of PASSES ) {
+		const layout = entry === 'cs_foam' ? foam_layout : water_layout;
 		sim.pipelines[ entry ] = await createResource( device, 'compute_pipeline', { label: 'shore sim ' + entry, module: module, entry: entry, layout: layout } );
 	}
 	return sim;
@@ -97,10 +100,9 @@ export function encodeShoreSim( encoder, sim, settings, frame_time ) {
 		sim.groups = null;
 		sim.needs_reset = true;
 		const height_texture = terrain.height_texture;
-		const make = ( from, to ) => createResource( sim.device, 'bind_group', {
-			label: 'shore sim ' + ( from === 0 ? 'A -> B' : 'B -> A' ),
-			pipeline: sim.pipelines.cs_advect,
-			bindings: {
+		const make = async ( from, to ) => {
+			const label = 'shore sim ' + ( from === 0 ? 'A -> B' : 'B -> A' );
+			const bindings = {
 				0: ocean.renderer.frame_buffer,
 				1: ocean.render_buffer,
 				2: terrain.info_buffer,
@@ -121,8 +123,12 @@ export function encodeShoreSim( encoder, sim, settings, frame_time ) {
 				17: sim.foam[ from ],
 				18: sim.foam[ to ],
 				19: sim.foam_output,
-			},
-		} );
+			};
+			return {
+				water: await createResource( sim.device, 'bind_group', { label: label + ' water', pipeline: sim.pipelines.cs_advect, bindings: bindings, storage: WATER_STORAGE } ),
+				foam: await createResource( sim.device, 'bind_group', { label: label + ' foam', pipeline: sim.pipelines.cs_foam, bindings: bindings, storage: FOAM_STORAGE } ),
+			};
+		};
 		Promise.all( [ make( 0, 1 ), make( 1, 0 ) ] ).then( ( groups ) => {
 			if ( sim.bound_height === height_texture ) {
 				sim.groups = groups;
@@ -142,18 +148,24 @@ export function encodeShoreSim( encoder, sim, settings, frame_time ) {
 
 	const cells = Math.ceil( SHORE_SIM_SIZE / 8 );           // one thread per cell
 	const faces = Math.ceil( ( SHORE_SIM_SIZE + 1 ) / 8 );   // one thread per face (one more each way)
+	if ( sim.needs_reset ) {
+		// no foam (cs_init resets the rest)
+		encoder.clearBuffer( sim.foam[ 0 ] );
+		encoder.clearBuffer( sim.foam[ 1 ] );
+	}
 	const pass = encoder.beginComputePass( { label: 'shore simulation' } );
 	if ( sim.needs_reset ) {
-		pass.setBindGroup( 0, sim.groups[ 0 ] );
+		pass.setBindGroup( 0, sim.groups[ 0 ].water );
 		pass.setPipeline( sim.pipelines.cs_init );
 		pass.dispatchWorkgroups( faces, faces );
 		sim.current = 0;
 		sim.needs_reset = false;
 	}
 	for ( let step = 0; step < substeps; step++ ) {
-		pass.setBindGroup( 0, sim.groups[ sim.current ] );
+		pass.setBindGroup( 0, sim.groups[ sim.current ].foam );
 		pass.setPipeline( sim.pipelines.cs_foam );
 		pass.dispatchWorkgroups( cells, cells );
+		pass.setBindGroup( 0, sim.groups[ sim.current ].water );
 		pass.setPipeline( sim.pipelines.cs_advect );
 		pass.dispatchWorkgroups( faces, faces );
 		pass.setPipeline( sim.pipelines.cs_height );

@@ -162,7 +162,8 @@ export async function createResource( device, type, desc ) {
 			} );
 		}
 
-		// pipeline_layout: { label, bindings: list of binding types in binding order }
+		// pipeline_layout: { label, bindings: list of binding types in binding order,
+		//	storage (optional: the storage buffer bindings to keep, the others are left out) }
 		// Binding types: 'uniform', 'storage' (read-write), 'read_only_storage', 'texture' (float),
 		// 'unfilterable_texture', 'depth_texture', 'sampler', 'comparison_sampler', 'storage_texture:<format>' (write-only).
 		// Texture types can end in ':2d-array' for array textures (e.g. 'storage_texture:rgba32float:2d-array')
@@ -170,10 +171,17 @@ export async function createResource( device, type, desc ) {
 		// null leaves that binding number unused.
 		// One explicit layout lets several compute entry points share a single bind group,
 		// even when each entry point only uses some of the bindings. Compute stage only.
+		// Every GPU allows 8 storage buffers in one layout, but many (Macs: 10) not much more. A shader
+		// with more than 8 gets several layouts, each with its own 'storage' list; the bind group
+		// for each takes the same list.
 		case 'pipeline_layout': {
 			const entries = [];
 			desc.bindings.forEach( ( binding_type, index ) => {
 				if ( binding_type === null ) {
+					return;
+				}
+				const is_storage = binding_type === 'storage' || binding_type === 'read_only_storage';
+				if ( desc.storage && is_storage && !desc.storage.includes( index ) ) {
 					return;
 				}
 				const parts = binding_type.split( ':' );
@@ -207,13 +215,18 @@ export async function createResource( device, type, desc ) {
 			return device.createPipelineLayout( { label: desc.label, bindGroupLayouts: [ group_layout ] } );
 		}
 
-		// bind_group: { label, pipeline, group (default 0), bindings: { binding_number: resource } }
+		// bind_group: { label, pipeline, group (default 0), bindings: { binding_number: resource },
+		//	storage (optional: the same list as the pipeline's layout, the other storage buffers are left out) }
 		// Buffers and textures can be passed directly; they are wrapped / viewed automatically.
 		// To bind a single mip level, pass a texture view (texture.createView( { baseMipLevel, mipLevelCount: 1 } )).
 		case 'bind_group': {
 			const entries = [];
 			for ( const key of Object.keys( desc.bindings ) ) {
 				let resource = desc.bindings[ key ];
+				const is_storage = resource instanceof GPUBuffer && ( resource.usage & GPUBufferUsage.STORAGE );
+				if ( desc.storage && is_storage && !desc.storage.includes( Number( key ) ) ) {
+					continue;
+				}
 				if ( resource instanceof GPUBuffer ) {
 					resource = { buffer: resource };
 				} else if ( resource instanceof GPUTexture ) {

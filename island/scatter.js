@@ -91,7 +91,11 @@ const BINDINGS = [
 	'read_only_storage',      // 19 mesh reach (culling size per mesh, 0 = use the instance's radius)
 	'texture',                // 20 terrain AO (y = the reef mask)
 ];
-const ENTRIES = [ 'cs_clear', 'cs_place_fixed', 'cs_clear_cells', 'cs_advance', 'cs_place', 'cs_reset', 'cs_cull', 'cs_clamp', 'cs_pick' ];
+// Two layouts, so neither has more than 8 storage buffers (see 'pipeline_layout' in resources.js).
+const PLACE_ENTRIES = [ 'cs_clear', 'cs_place_fixed', 'cs_clear_cells', 'cs_advance', 'cs_place', 'cs_pick' ];
+const PLACE_STORAGE = [ 5, 6, 7, 8, 13, 14, 18, 19 ];
+const CULL_ENTRIES = [ 'cs_reset', 'cs_cull', 'cs_clamp' ];
+const CULL_STORAGE = [ 6, 7, 10, 11, 12, 16, 17, 19 ];
 
 export async function createScatter( device, renderer, terrain, shadows, hdr_format, depth_format ) {
 	const scatter = {
@@ -109,9 +113,13 @@ export async function createScatter( device, renderer, terrain, shadows, hdr_for
 	};
 	const storage = GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC;
 	const module = await createResource( device, 'shader', { label: 'scatter.wgsl', code: await loadShaderSource( 'scatter/scatter.wgsl' ) } );
-	const layout = await createResource( device, 'pipeline_layout', { label: 'scatter', bindings: BINDINGS } );
-	for ( const entry of ENTRIES ) {
-		scatter.pipelines[ entry ] = await createResource( device, 'compute_pipeline', { label: entry, module: module, entry: entry, layout: layout } );
+	const place_layout = await createResource( device, 'pipeline_layout', { label: 'scatter placement', bindings: BINDINGS, storage: PLACE_STORAGE } );
+	const cull_layout = await createResource( device, 'pipeline_layout', { label: 'scatter cull', bindings: BINDINGS, storage: CULL_STORAGE } );
+	for ( const entry of PLACE_ENTRIES ) {
+		scatter.pipelines[ entry ] = await createResource( device, 'compute_pipeline', { label: entry, module: module, entry: entry, layout: place_layout } );
+	}
+	for ( const entry of CULL_ENTRIES ) {
+		scatter.pipelines[ entry ] = await createResource( device, 'compute_pipeline', { label: entry, module: module, entry: entry, layout: cull_layout } );
 	}
 	const rock_module = await createResource( device, 'shader', { label: 'rock_world.wgsl', code: await loadShaderSource( 'rock/rock_world.wgsl' ) } );
 	scatter.rock_pipeline = await createResource( device, 'render_pipeline', {
@@ -226,7 +234,8 @@ export async function createScatter( device, renderer, terrain, shadows, hdr_for
 		bindings: { 0: renderer.frame_buffer, 1: scatter.outline_buffer },
 	} );
 	// the compute bind groups are made by the first placeScatter: the terrain has no textures yet
-	scatter.compute_groups = null;
+	scatter.compute_groups = null;   // placement: one per generator
+	scatter.cull_group = null;
 	scatter.terrain_textures = null;
 
 	scatter.sky_voxels = await createSkyVoxels( device, renderer, terrain, scatter.instance_buffer, hdr_format );
@@ -237,40 +246,49 @@ export async function createScatter( device, renderer, terrain, shadows, hdr_for
 	return scatter;
 }
 
-// One compute bind group per generator uniform buffer. Made by the first placement, and again
-// when the terrain textures change (the terrain recreates them when its resolution changes).
+// The compute bind groups: one per generator uniform buffer for the placement, and one for the cull.
+// Made by the first placement, and again when the terrain textures change (the terrain recreates
+// them when its resolution changes).
 async function makeComputeGroups( scatter ) {
 	const terrain = scatter.terrain;
+	const bindings = {
+		0: scatter.gen_buffers[ 0 ],
+		1: terrain.info_buffer,
+		2: terrain.height_texture,
+		3: terrain.mask_a,
+		4: terrain.mask_b,
+		5: scatter.volume_buffer,
+		6: scatter.instance_buffer,
+		7: scatter.counter_buffer,
+		8: scatter.occupancy_buffer,
+		9: scatter.draw_info_buffer,
+		10: scatter.args_buffer,
+		11: scatter.visible_buffer,
+		12: scatter.mesh_count_buffer,
+		13: scatter.pick_buffer,
+		14: scatter.cell_buffer,
+		15: scatter.shadows.info_buffer,
+		16: scatter.shadow_args_buffer,
+		17: scatter.shadow_visible_buffer,
+		18: scatter.placed_buffer,
+		19: scatter.mesh_reach_buffer,
+		20: terrain.ao_texture,
+	};
 	scatter.compute_groups = [];
 	for ( let i = 0; i <= MAX_GENERATORS; i++ ) {
 		scatter.compute_groups.push( await createResource( scatter.device, 'bind_group', {
 			label: 'scatter generator ' + i,
 			pipeline: scatter.pipelines.cs_place,
-			bindings: {
-				0: scatter.gen_buffers[ i ],
-				1: terrain.info_buffer,
-				2: terrain.height_texture,
-				3: terrain.mask_a,
-				4: terrain.mask_b,
-				5: scatter.volume_buffer,
-				6: scatter.instance_buffer,
-				7: scatter.counter_buffer,
-				8: scatter.occupancy_buffer,
-				9: scatter.draw_info_buffer,
-				10: scatter.args_buffer,
-				11: scatter.visible_buffer,
-				12: scatter.mesh_count_buffer,
-				13: scatter.pick_buffer,
-				14: scatter.cell_buffer,
-				15: scatter.shadows.info_buffer,
-				16: scatter.shadow_args_buffer,
-				17: scatter.shadow_visible_buffer,
-				18: scatter.placed_buffer,
-				19: scatter.mesh_reach_buffer,
-				20: terrain.ao_texture,
-			},
+			bindings: { ...bindings, 0: scatter.gen_buffers[ i ] },
+			storage: PLACE_STORAGE,
 		} ) );
 	}
+	scatter.cull_group = await createResource( scatter.device, 'bind_group', {
+		label: 'scatter cull',
+		pipeline: scatter.pipelines.cs_cull,
+		bindings: bindings,
+		storage: CULL_STORAGE,
+	} );
 	scatter.terrain_textures = scatter.terrain.height_texture;
 }
 
@@ -844,7 +862,7 @@ export function encodeScatterCull( encoder, scatter, camera_position, matrices, 
 	}
 	writeDrawInfo( scatter, camera_position, matrices, [ 0, 0, 0 ], [ 0, -1, 0 ], lod_scale );
 	const pass = encoder.beginComputePass( { label: 'scatter cull' } );
-	pass.setBindGroup( 0, scatter.compute_groups[ 0 ] );
+	pass.setBindGroup( 0, scatter.cull_group );
 	pass.setPipeline( scatter.pipelines.cs_reset );
 	pass.dispatchWorkgroups( Math.ceil( scatter.bucket_count / 64 ) );
 	if ( scatter.instance_count > 0 ) {

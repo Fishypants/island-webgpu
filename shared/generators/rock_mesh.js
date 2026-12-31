@@ -59,11 +59,16 @@ const BINDINGS = [
 	'read_only_storage',   // 8 facet triangles
 	'storage',             // 9 smooth volume
 ];
+// Two layouts, so neither has more than 8 storage buffers (see 'pipeline_layout' in resources.js):
+// cs_quads, the only one that writes the indices, has its own.
+const BUILD_STORAGE = [ 1, 2, 3, 4, 5, 7, 8, 9 ];
+const QUADS_STORAGE = [ 3, 4, 6, 7 ];
 
 export async function createRockMeshBuilder( device ) {
 	const code = await loadShaderSource( 'rock/rock_mesh.wgsl' );
 	const module = await createResource( device, 'shader', { label: 'rock_mesh.wgsl', code: code } );
-	const layout = await createResource( device, 'pipeline_layout', { label: 'rock mesh', bindings: BINDINGS } );
+	const build_layout = await createResource( device, 'pipeline_layout', { label: 'rock mesh', bindings: BINDINGS, storage: BUILD_STORAGE } );
+	const quads_layout = await createResource( device, 'pipeline_layout', { label: 'rock mesh quads', bindings: BINDINGS, storage: QUADS_STORAGE } );
 	const builder = {
 		device: device,
 		pipelines: {},
@@ -71,6 +76,7 @@ export async function createRockMeshBuilder( device ) {
 		scratch: {},   // grid size -> per LOD scratch buffers, shared by every mesh set
 	};
 	for ( const entry of ENTRIES ) {
+		const layout = entry === 'cs_quads' ? quads_layout : build_layout;
 		builder.pipelines[ entry ] = await createResource( device, 'compute_pipeline', { label: entry, module: module, entry: entry, layout: layout } );
 	}
 	builder.instruction_buffer = await createResource( device, 'buffer', {
@@ -135,22 +141,20 @@ export async function createRockMeshSet( builder, grid, label = 'rock' ) {
 	lod0.vertex_capacity = lod0.max_vertices;
 	lod0.indices = await createResource( device, 'buffer', { label: label + ' lod 0 indices', size: lod0.max_indices * 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC } );
 	lod0.index_capacity = lod0.max_indices;
-	lod0.bind_group = await createResource( device, 'bind_group', {
-		label: label + ' build',
-		pipeline: builder.pipelines.cs_sdf,
-		bindings: {
-			0: lod0.info_buffer,
-			1: builder.instruction_buffer,
-			2: builder.param_buffer,
-			3: scratch.sdf,
-			4: scratch.cell_vertex,
-			5: lod0.vertices,
-			6: lod0.indices,
-			7: lod0.counters,
-			8: builder.facet_buffer,
-			9: scratch.smooth,
-		},
-	} );
+	const bindings = {
+		0: lod0.info_buffer,
+		1: builder.instruction_buffer,
+		2: builder.param_buffer,
+		3: scratch.sdf,
+		4: scratch.cell_vertex,
+		5: lod0.vertices,
+		6: lod0.indices,
+		7: lod0.counters,
+		8: builder.facet_buffer,
+		9: scratch.smooth,
+	};
+	lod0.bind_group = await createResource( device, 'bind_group', { label: label + ' build', pipeline: builder.pipelines.cs_sdf, bindings: bindings, storage: BUILD_STORAGE } );
+	lod0.quads_group = await createResource( device, 'bind_group', { label: label + ' quads', pipeline: builder.pipelines.cs_quads, bindings: bindings, storage: QUADS_STORAGE } );
 	return meshes;
 }
 
@@ -367,8 +371,10 @@ async function runBuild( builder, extent, lod0, count, state, mode ) {
 	}
 	pass.setPipeline( builder.pipelines.cs_vertices );
 	pass.dispatchWorkgroups( cell_groups, cell_groups, cell_groups );
+	pass.setBindGroup( 0, lod0.quads_group );
 	pass.setPipeline( builder.pipelines.cs_quads );
 	pass.dispatchWorkgroups( cell_groups, cell_groups, cell_groups );
+	pass.setBindGroup( 0, lod0.bind_group );
 	pass.setPipeline( builder.pipelines.cs_finalize );
 	pass.dispatchWorkgroups( 1 );
 	pass.end();
